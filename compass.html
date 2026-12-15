@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DIRI Compass · Digital rights by country</title>
 <link rel="stylesheet" href="css/compass.css">
 <script defer src="js/guides.js"></script>
@@ -18,23 +18,37 @@
 <h1><label for="country">Choose your country</label></h1>
 <select id="country" translate="no"><option value="" disabled selected>Select a country</option></select>
 </section>
-<div id="experience" hidden>
-<button id="change">← Change country</button>
-<article id="deck" tabindex="-1" aria-live="polite" aria-atomic="true">
-<div id="place"></div>
-<svg viewBox="0 0 300 160" aria-hidden="true">
-<g transform="translate(150 80)" fill="none" stroke="currentColor" stroke-width="1.4">
-<g transform="rotate(-22)"><circle r="76"/><ellipse rx="40" ry="76"/><ellipse rx="76" ry="33"/><path d="M-76 0H76M0 -76V76"/></g>
-<path fill="#102f42" stroke="none" d="M-53 59L-15 -12L56 -58L14 13Z"/>
-<path fill="#fff" stroke="none" d="M-53 59L-15 -12L14 13Z"/>
-<circle r="6" fill="#ff694e" stroke="none"/>
-<path d="M40 10v40m-20 -20h40M240 90v44m-22 -22h44" transform="translate(-150 -80)" stroke-width="6"/>
-</g></svg>
-<div id="story"></div>
-<div id="controls" hidden><button id="back" aria-label="Previous card">←</button><span id="count" translate="no"></span><button id="next">Next →</button></div>
-</article>
-<p id="status" role="status"></p>
-</div>
-<details hidden id="library"><summary>Read the full guide and sources</summary><div id="policies"></div></details>
 </main>
+<dialog id="experience" aria-label="DIRI Compass stories">
+  <div id="progress" aria-hidden="true"></div>
+  <div class="topline">
+    <div id="place" translate="no"></div>
+    <span id="count" translate="no"></span>
+    <button id="change" aria-label="Close and change country" autofocus>×</button>
+  </div>
+  <article id="deck" aria-live="polite" aria-atomic="true">
+    <div class="scene">
+      <svg viewBox="-160 -160 320 320" aria-hidden="true">
+        <g id="orbit" fill="none" stroke="currentColor" stroke-width="2"></g>
+        <g class="needle">
+          <path d="M0-130 33-32 126 0 33 32 0 130-33 32-126 0-33-32Z" fill="currentColor"/>
+          <path d="M0-130 0 0 33-32ZM0 130 0 0-33 32Z" fill="white"/>
+          <circle r="19" fill="var(--accent)"/>
+        </g>
+        <path fill="var(--accent)" d="M-106-133l8 24 24 8-24 8-8 24-8-24-24-8 24-8ZM112 52l11 34 34 11-34 11-11 34-11-34-34-11 34-11Z"/>
+      </svg>
+      <div id="story"></div>
+    </div>
+  </article>
+  <div id="controls" hidden>
+    <button id="back" aria-label="Previous card">←</button>
+    <button id="sources">Guide &amp; sources</button>
+    <button id="next">Next →</button>
+  </div>
+  <p id="status" role="status"></p>
+</dialog>
+<dialog id="library" aria-label="Full guide and sources">
+  <form method="dialog"><button>Back to cards ×</button></form>
+  <div id="policies"></div>
+</dialog>
 </body></html>

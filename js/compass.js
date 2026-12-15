@@ -20,10 +20,13 @@
     if (regions.of(code) && new Intl.Locale('en-'+code).region===code && !'EU EZ UN XA XB ZZ AC CP DG EA IC QO TA'.split(' ').includes(code)) codes.push(code);
   }
   codes.sort((a,b) => regions.of(a).localeCompare(regions.of(b))).forEach(code => picker.add(new Option(regions.of(code),code)));
-  el('change').onclick = () => {
+  const viewer = el('experience');
+  el('sources').onclick = () => el('library').showModal();
+  el('change').onclick = () => viewer.close();
+  viewer.onclose = () => {
     request?.abort();
     history.replaceState(null,'',location.pathname);
-    el('experience').hidden = el('library').hidden = true;
+    document.body.classList.remove('watching');
     el('intro').hidden = false;
     picker.value = '';
     picker.focus();
@@ -31,7 +34,22 @@
   let cards = [], position = 0, request;
   function render() {
     const [tag,title,tip] = cards[position];
-    deck.dataset.tone = position % 4;
+    viewer.dataset.tone = position % 4;
+    el('progress').replaceChildren(...cards.map((_,i) => {
+      const segment = node('span','');
+      segment.className = i < position ? 'done' : i === position ? 'current' : '';
+      return segment;
+    }));
+    const orbit = el('orbit');
+    orbit.replaceChildren();
+    for (let i=0;i<12;i++) {
+      const ring = document.createElementNS(orbit.namespaceURI,'ellipse');
+      ring.setAttribute('rx', 42 + (position % 3)*23);
+      ring.setAttribute('ry', 148);
+      ring.setAttribute('transform','rotate('+ i*(12+position*2) +')');
+      orbit.append(ring);
+    }
+    deck.scrollTop = 0;
     const story = node('div','');
     story.id = 'story';
     story.append(node('b',tag),node('h2',title),node('p',tip));
@@ -47,7 +65,7 @@
     sessionStorage.removeItem('diri-card');
     position = previous>0 && previous<=cards.length ? previous-1 : 0;
     el('status').textContent = note;
-    el('library').hidden = false;
+
     el('policies').replaceChildren(...cards.map(([tag,title,tip,detail,url]) => {
       const section = node('section','');
       section.append(node('b',tag),node('h3',title),node('p',tip),node('p',detail));
@@ -89,13 +107,15 @@
     if (!codes.includes(code)) return location.replace('compass.html');
     picker.value = code;
     el('intro').hidden = true;
-    el('experience').hidden = false;
-    el('deck').focus({preventScroll:true});
+    document.body.classList.add('watching');
+    viewer.showModal();
+    el('progress').replaceChildren();
+    el('count').textContent = '';
+    viewer.dataset.tone = 0;
     window.scrollTo(0,0);
     history.replaceState(null,'','?country=' + code);
     el('place').replaceChildren(flag(code),regions.of(code));
-    el('library').open = false;
-    el('library').hidden = true;
+
     el('controls').hidden = true;
     cards = [];
     if (guides[code]) return show(guides[code], 'Privacy guide • Sources checked 16 December 2026');
@@ -114,12 +134,32 @@
   }
   el('next').onclick = () => { position = (position+1)%cards.length; render(); };
   el('back').onclick = () => { if (position) { position--; render(); } };
-  let start;
-  deck.addEventListener('touchstart', e => { start = e.touches[0]; },{passive:true});
-  deck.addEventListener('touchend', e => {
-    const end = e.changedTouches[0], dx = end.clientX-start.clientX;
-    if (cards.length && Math.abs(dx)>Math.max(55,Math.abs(end.clientY-start.clientY))) el(dx<0?'next':'back').click();
+  function step(forward) {
+    if (cards.length) el(forward ? 'next' : 'back').click();
+  }
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(event.key === 'ArrowRight');
+    }
   });
+  let start, swiped = false;
+  viewer.addEventListener('pointerdown', event => {
+    swiped = false;
+    start = event.isPrimary && event.target.closest('#deck') ? event : null;
+  });
+  viewer.addEventListener('pointerup', event => {
+    if (!start || start.pointerId !== event.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(50,Math.abs(event.clientY - start.clientY))) {
+      swiped = true;
+      step(dx < 0);
+    }
+    start = null;
+  });
+  deck.onclick = event => {
+    if (!swiped && !window.getSelection().toString()) step(event.clientX >= innerWidth/2);
+  };
   picker.onchange = () => choose(picker.value);
   const code = new URLSearchParams(location.search).get('country');
   if (codes.includes(code)) choose(code);
