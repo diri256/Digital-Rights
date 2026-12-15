@@ -6,7 +6,6 @@
   const rowsContainer = document.querySelector('[data-leaderboard-rows]');
   const note = document.querySelector('[data-leaderboard-note]');
   const tabs = Array.from(document.querySelectorAll('[data-leaderboard-tab]'));
-  let signedIn = false;
   let activePeriod = 'weekly';
 
   function escapeHtml(value) {
@@ -100,12 +99,6 @@
       tab.classList.toggle('active', tab.dataset.leaderboardTab === period);
     });
 
-    if (!signedIn) {
-      renderState('Sign in to view real learner rankings.', '<a class="btn btn-primary btn-sm" href="login.html?redirect=leaderboard.html">Sign in</a>');
-      if (note) note.textContent = 'Leaderboard entries are based on completed DIRI quizzes.';
-      return;
-    }
-
     setBusy(true);
     renderState('Loading real quiz rankings...');
     const result = await sb.rpc('get_quiz_leaderboard', { p_period: period });
@@ -114,7 +107,7 @@
     if (result.error) {
       console.error('leaderboard load error', result.error);
       renderState('The leaderboard is temporarily unavailable. Please try again shortly.');
-      if (note) note.textContent = 'Your completed quiz score remains saved.';
+      if (note) note.textContent = '';
       return;
     }
 
@@ -134,8 +127,6 @@
       return;
     }
 
-    const sessionResult = await sb.auth.getSession();
-    signedIn = Boolean(sessionResult.data.session && sessionResult.data.session.user);
     await loadLeaderboard('weekly');
   }
 

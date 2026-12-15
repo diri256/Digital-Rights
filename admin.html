@@ -178,7 +178,7 @@
           <p class="body-sm">Approving a qualified request immediately creates the learner's downloadable digital certificate and public verification record.</p>
           <div class="admin-table-container"><table class="admin-table"><thead><tr><th scope="col">Learner</th><th scope="col">Evidence</th><th scope="col">Requested</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="certificate-requests-tbody"><tr><td colspan="5">Loading verification requests...</td></tr></tbody></table></div>
         </section>
-        <div class="admin-toolbar"><div class="admin-search"><input id="certificate-search" class="form-input" type="search" placeholder="Search name or certificate number..."></div><label for="certificate-fee">Certificate fee (UGX)</label><input id="certificate-fee" class="form-input" type="number" min="0" step="1000" value="50000" style="width:150px;"><button type="button" id="save-certificate-fee" class="btn btn-outline">Save Fee</button></div>
+        <div class="admin-toolbar"><div class="admin-search"><input id="certificate-search" class="form-input" type="search" placeholder="Search name or certificate number..."></div><label for="certificate-fee">Certificate fee (USD)</label><input id="certificate-fee" class="form-input" type="number" min="0" step="0.01" value="10" style="width:150px;"><button type="button" id="save-certificate-fee" class="btn btn-outline">Save Fee</button></div>
         <div class="admin-table-container"><table class="admin-table"><thead><tr><th scope="col">Certificate</th><th scope="col">Learner</th><th scope="col">Issued</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="certificates-tbody"><tr><td colspan="5">Loading certificates...</td></tr></tbody></table></div>
       </section>
 
@@ -560,6 +560,7 @@
   <script src="js/main.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/accessibility-reader.js"></script>
+<script src="js/locale.js" defer></script>
 </body>
 </html>
 

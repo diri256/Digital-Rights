@@ -405,8 +405,8 @@
       return '<tr><td><strong>' + escHtml(certificate.certificate_number) + '</strong><div class="body-sm">' + escHtml(certificate.certificate_title) + '</div></td><td>' + escHtml(certificate.full_learner_name) + '<div class="body-sm">' + escHtml((certificate.source_pathway || 'online').replaceAll('_', ' ')) + '</div></td><td>' + escHtml(certificate.issue_date) + '</td><td>' + escHtml(certificate.status) + '</td><td><a class="btn btn-sm btn-primary" target="_blank" href="certificate.html?id=' + encodeURIComponent(certificate.certificate_number) + '">Open Digital Certificate</a> <a class="btn btn-sm btn-ghost" target="_blank" href="verify.html?id=' + encodeURIComponent(certificate.certificate_number) + '">Verify</a> ' + (certificate.status === 'valid' ? '<button class="btn btn-sm btn-ghost revoke-certificate" data-id="' + certificate.id + '" style="color:var(--color-error);">Revoke</button>' : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="5">No certificates found. None are fabricated or preloaded.</td></tr>';
     tbody.querySelectorAll('.revoke-certificate').forEach(function (button) { button.addEventListener('click', function () { revokeCertificate(this.dataset.id); }); });
-    var settings = await sb.from('platform_settings').select('setting_value').eq('setting_key', 'certificate_fee_ugx').maybeSingle();
-    if (settings.data && settings.data.setting_value) document.getElementById('certificate-fee').value = settings.data.setting_value.amount || 50000;
+    var settings = await sb.from('platform_settings').select('setting_value').eq('setting_key', 'certificate_fee_usd').maybeSingle();
+    if (settings.data && settings.data.setting_value) document.getElementById('certificate-fee').value = settings.data.setting_value.amount ?? 10;
   }
 
   async function revokeCertificate(id) {
@@ -425,7 +425,7 @@
 
   async function saveCertificateFee() {
     var amount = Number(document.getElementById('certificate-fee').value);
-    var result = await sb.from('platform_settings').update({ setting_value: { amount: amount, currency: 'UGX', applies_where_required: true }, updated_by: currentUser.id, updated_at: new Date().toISOString() }).eq('setting_key', 'certificate_fee_ugx');
+    var result = await sb.from('platform_settings').update({ setting_value: { amount: amount, currency: 'USD', applies_where_required: true }, updated_by: currentUser.id, updated_at: new Date().toISOString() }).eq('setting_key', 'certificate_fee_usd');
     showToast(result.error ? result.error.message : 'Certificate fee updated.', result.error ? 'error' : 'success');
   }
 

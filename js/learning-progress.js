@@ -80,8 +80,7 @@
     }
 
     function cardsAreComplete() {
-      const match = cardCounter && cardCounter.textContent.match(/Card\s+(\d+)\s+of\s+(\d+)/i);
-      return Boolean(match && Number(match[1]) === Number(match[2]));
+      return cardCounter?.dataset.complete === 'true';
     }
 
     function refreshCompletionControl() {

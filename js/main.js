@@ -495,6 +495,7 @@ document.addEventListener('DOMContentLoaded', function () {
       cardFront.textContent = card[0];
       cardBack.textContent = card[1];
       cardLabel.textContent = 'Card ' + (activeCard + 1);
+      cardCounter.dataset.complete = String(activeCard === activeLesson.cards.length - 1);
       cardCounter.textContent = 'Card ' + (activeCard + 1) + ' of ' + activeLesson.cards.length;
       cardProgress.style.width = (((activeCard + 1) / activeLesson.cards.length) * 100) + '%';
       previousCard.disabled = activeCard === 0;
@@ -769,7 +770,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 clearInterval(counter);
               }
               if (hasTeal) {
-                el.innerHTML = current.toLocaleString() + '+';
+                hasTeal.textContent = current.toLocaleString();
               } else {
                 el.textContent = current.toLocaleString();
               }
@@ -812,7 +813,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const supabaseClient = window.diriSupabase;
 
   async function loadHomepagePlatformStats() {
-    if (!supabaseClient || !document.querySelector('[data-platform-stat]')) return;
+    if (!document.querySelector('[data-platform-stat]')) return;
+    document.querySelectorAll('[data-platform-stat]').forEach(node => node.textContent = '—');
+    if (!supabaseClient) return;
     try {
       const result = await supabaseClient.rpc('get_public_platform_stats').single();
       if (result.error) throw result.error;
@@ -820,7 +823,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const learnerCount = document.querySelector('[data-platform-stat="active-learners"]');
       const challengeCount = document.querySelector('[data-platform-stat="quiz-challenges"]');
       if (learnerCount) {
-        learnerCount.textContent = Number(stats.active_learners || 0).toLocaleString() + '+';
+        learnerCount.textContent = Number(stats.active_learners || 0).toLocaleString();
       }
       if (challengeCount) {
         challengeCount.textContent = Number(stats.quiz_challenges || 0).toLocaleString();
@@ -1113,6 +1116,8 @@ document.addEventListener('DOMContentLoaded', function () {
     return created.data;
   }
 
+  uiTranslations.nyn = {...uiTranslations.en, Home:'Omu ka', Learn:'Yega', Updates:'Amakuru', 'Weekly Quiz':'Ebibuuzo bya buri saabiiti', Leaderboard:'Abakukirayo', 'Get Started':'Tandika', 'Log In':'Taahamu', 'Log Out':'Sohora', Dashboard:'Ebikwatire ahariinye', hi:'Agandi'};
+  uiTranslations.ach = {...uiTranslations.en, Home:'Gang', Learn:'Pwony', Updates:'Lok manyen', 'Weekly Quiz':'Lapeny pa cabit', Leaderboard:'Jo ma gitelo', 'Get Started':'Cak', 'Log In':'Don yi', 'Log Out':'Kat woko', Dashboard:'Lok koma', hi:'Itye nining'};
   function applyLanguage(language) {
     const selected = uiTranslations[language] ? language : 'en';
     const dictionary = uiTranslations[selected];
@@ -1155,8 +1160,8 @@ document.addEventListener('DOMContentLoaded', function () {
         console.error('Unable to load the user profile.', error);
         profile = { username: defaultUsername(session.user), language: localStorage.getItem('diri-language') || 'en' };
       }
-      applyLanguage(profile.language || 'en');
-      const dictionary = uiTranslations[profile.language] || uiTranslations.en;
+      applyLanguage(localStorage.getItem('diri-choice') || profile.language || 'en');
+      const dictionary = uiTranslations[document.documentElement.lang] || uiTranslations.en;
 
       registerLinks.forEach(function (link) { link.classList.add('hidden'); });
       loginLinks.forEach(function (link) {
@@ -1333,6 +1338,7 @@ document.addEventListener('DOMContentLoaded', function () {
           message.textContent = saved.error ? saved.error.message : 'Profile saved.';
           message.className = 'auth-message ' + (saved.error ? 'error' : 'success');
           if (!saved.error) {
+            localStorage.setItem('diri-choice', languageInput.value);
             applyLanguage(languageInput.value);
             const homeGreeting = document.querySelector('[data-home-greeting]');
             if (homeGreeting) homeGreeting.textContent = (uiTranslations[languageInput.value] || uiTranslations.en).hi + ', ' + username;

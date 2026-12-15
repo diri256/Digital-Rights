@@ -346,11 +346,11 @@
   async function setupCertificateFee() {
     const targets = document.querySelectorAll('[data-certificate-fee]');
     if (!targets.length || !sb) return;
-    const result = await sb.from('platform_settings').select('setting_value').eq('setting_key', 'certificate_fee_ugx').maybeSingle();
+    const result = await sb.from('platform_settings').select('setting_value').eq('setting_key', 'certificate_fee_usd').maybeSingle();
     if (result.error || !result.data || !result.data.setting_value) return;
     const amount = Number(result.data.setting_value.amount);
     if (!Number.isFinite(amount)) return;
-    const label = 'UGX ' + amount.toLocaleString('en-UG');
+    const label = 'US$' + amount.toLocaleString('en-UG');
     targets.forEach(function (target) { target.textContent = label; });
   }
 
