@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DIRI Compass · Digital rights by country</title>
-<link rel="stylesheet" href="css/compass.css">
-<script defer src="js/guides.js"></script>
-<script defer src="js/compass.js"></script>
-<script defer src="js/locale.js"></script>
+<link rel="stylesheet" href="css/compass.css?v=6">
+<script defer src="js/guides.js?v=6"></script>
+<script defer src="js/compass.js?v=6"></script>
+<script defer src="js/locale.js?v=6"></script>
 </head>
 <body>
 <header><a href="index.html"><img src="assets/logo.png" alt="DIRI" width="94"></a>
@@ -16,13 +16,19 @@
 <section id="intro">
 <b class="eyebrow">✦ &nbsp; DIRI Compass</b>
 <h1><label for="country">Choose your country</label></h1>
-<select id="country" translate="no"><option value="" disabled selected>Select a country</option></select>
+<input id="country" type="search" autocomplete="off" placeholder="Search by country or code" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false">
+<div id="results" role="listbox" aria-label="Countries" translate="no" hidden></div>
+<p id="empty" role="status" hidden>No countries found. Try another name.</p>
 </section>
 </main>
 <dialog id="experience" aria-label="DIRI Compass stories">
   <div id="progress" aria-hidden="true"></div>
   <div class="topline">
     <div id="place" translate="no"></div>
+    <select id="story-language" aria-label="Story language" translate="no">
+      <option value="en">English</option><option value="lg">Luganda</option>
+      <option value="nyn">Runyankole</option><option value="ach">Acholi</option>
+    </select>
     <span id="count" translate="no"></span>
     <button id="pause" translate="no" aria-label="Pause story" hidden>Ⅱ</button>
     <button id="change" aria-label="Close and change country" autofocus>×</button>
