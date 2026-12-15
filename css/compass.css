@@ -78,18 +78,23 @@ svg{width:min(39vw,60dvh);flex-shrink:0;overflow:visible}
   #experience{transition:background-color .48s}
   #orbit{animation:spin 42s linear infinite}
   .needle{transition:transform .85s cubic-bezier(.3,1.55,.55,1)}
-  .current:before{animation:fill .44s ease-out}
   #story>*{animation:rise .46s cubic-bezier(.2,.8,.2,1) backwards}
   #story h2{animation-delay:.06s}
   #story p{animation-delay:.13s}
   #library[open]{animation:rise .24s ease-out}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes fill{from{transform:scaleX(0)}}
   @keyframes rise{from{opacity:0;transform:translateY(28px) rotate(-2deg)}}
 }
 
 /* Extend both tap zones to the screen edges. */
 #deck{margin-inline:-5vw;padding-inline:5vw}
+@keyframes story-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#progress .current:before{animation:story-fill var(--duration,10s) linear forwards}
+#experience.paused #progress .current:before,#experience.paused #orbit,
+#experience.paused #story>*{animation-play-state:paused}
+#experience #pause{width:44px;flex-shrink:0;padding:0;font-size:18px}
+#deck{-webkit-touch-callout:none;-webkit-user-select:none}
+#policies details+details{margin-top:8px}
 @media(max-height:680px) and (orientation:portrait){
   .scene{gap:12px;padding:8px 0}
   svg{width:16dvh}
