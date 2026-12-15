@@ -20,12 +20,14 @@
     if (regions.of(code) && new Intl.Locale('en-'+code).region===code && !'EU EZ UN XA XB ZZ AC CP DG EA IC QO TA'.split(' ').includes(code)) codes.push(code);
   }
   codes.sort((a,b) => regions.of(a).localeCompare(regions.of(b))).forEach(code => picker.add(new Option(regions.of(code),code)));
-  for (const code of ['UG','KE']) {
-    const button = node('button',regions.of(code));
-    button.prepend(flag(code));
-    button.onclick = () => choose(code);
-    el('shortcuts').append(button);
-  }
+  el('change').onclick = () => {
+    request?.abort();
+    history.replaceState(null,'',location.pathname);
+    el('experience').hidden = el('library').hidden = true;
+    el('intro').hidden = false;
+    picker.value = '';
+    picker.focus();
+  };
   let cards = [], position = 0, request;
   function render() {
     const [tag,title,tip] = cards[position];
@@ -86,6 +88,10 @@
     const signal = request.signal;
     if (!codes.includes(code)) return location.replace('compass.html');
     picker.value = code;
+    el('intro').hidden = true;
+    el('experience').hidden = false;
+    el('deck').focus({preventScroll:true});
+    window.scrollTo(0,0);
     history.replaceState(null,'','?country=' + code);
     el('place').replaceChildren(flag(code),regions.of(code));
     el('library').open = false;

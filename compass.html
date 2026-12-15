@@ -13,19 +13,15 @@
 <header><a href="index.html"><img src="assets/logo.png" alt="DIRI" width="94"></a>
 <a href="leaderboard.html">Leaderboard</a><a href="learn.html">Learn</a></header>
 <main>
-<section>
+<section id="intro">
 <b class="eyebrow">✦ &nbsp; DIRI Compass</b>
-<h1>Know your rights online.</h1>
-<p>Quick guides to privacy, sharing photos and getting help wherever you go.</p>
-<label for="country">Choose your country</label>
-<select id="country" translate="no"><option value="">Select a destination</option></select>
-<div id="shortcuts" translate="no"></div>
-<p id="status" role="status"></p>
-<small>For general education. Check the official guidance before acting on a legal question.</small>
+<h1><label for="country">Choose your country</label></h1>
+<select id="country" translate="no"><option value="" disabled selected>Select a country</option></select>
 </section>
-<div>
-<article id="deck" aria-live="polite" aria-atomic="true">
-<div id="place">DIRI &nbsp; / &nbsp; COMPASS</div>
+<div id="experience" hidden>
+<button id="change">← Change country</button>
+<article id="deck" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div id="place"></div>
 <svg viewBox="0 0 300 160" aria-hidden="true">
 <g transform="translate(150 80)" fill="none" stroke="currentColor" stroke-width="1.4">
 <g transform="rotate(-22)"><circle r="76"/><ellipse rx="40" ry="76"/><ellipse rx="76" ry="33"/><path d="M-76 0H76M0 -76V76"/></g>
@@ -34,9 +30,10 @@
 <circle r="6" fill="#ff694e" stroke="none"/>
 <path d="M40 10v40m-20 -20h40M240 90v44m-22 -22h44" transform="translate(-150 -80)" stroke-width="6"/>
 </g></svg>
-<div id="story"><b>Start here</b><h2>Where are you?</h2><p>Choose a flag to start. Swipe through the cards or read the full guide below.</p></div>
+<div id="story"></div>
 <div id="controls" hidden><button id="back" aria-label="Previous card">←</button><span id="count" translate="no"></span><button id="next">Next →</button></div>
 </article>
+<p id="status" role="status"></p>
 </div>
 <details hidden id="library"><summary>Read the full guide and sources</summary><div id="policies"></div></details>
 </main>
