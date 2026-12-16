@@ -82,9 +82,3 @@ $$;
 alter function public.get_quiz_leaderboard(text) security definer;
 grant execute on function public.get_quiz_leaderboard(text) to anon;
 comment on function public.get_quiz_leaderboard(text) is 'Top quiz results with anonymous labels for visitors.';
-
-insert into public.platform_settings(setting_key,setting_value,description)
-values ('certificate_fee_usd','{"amount":10,"currency":"USD","applies_where_required":true}', 'Optional digital certificate after approval.')
-on conflict (setting_key) do nothing;
-create policy "Read USD certificate fee" on public.platform_settings for select
-using (setting_key = 'certificate_fee_usd');
