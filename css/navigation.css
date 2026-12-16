@@ -15,13 +15,16 @@
   display:inline-flex;
   align-items:center;
   gap:5px;
-  color:#005c59;
-  background:#d3f4ec;
-  padding:9px 12px;
-  border-radius:10px;
+  color:#092943;
+  font-family:var(--font-family,system-ui);
+  font-weight:600;
+  gap:4px;
+  padding:9px 4px;
   text-decoration:none;
 }
-.nav-tools a:hover {background:#b1efdf}
+.nav-tools a svg {color:#00776e;margin-right:2px}
+.nav-tools a:hover {color:#00776e;text-decoration:underline;text-underline-offset:5px}
+.breadcrumb + .nav-tools a {color:inherit}
 .nav-tools select {
   background:white;
   color:#0b2943;

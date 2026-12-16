@@ -93,3 +93,7 @@ Before deploying, apply supabase/migrations/20261216000000_public_rankings.sql a
 Set GEMINI_API_KEY server-side for /api/translate and /api/compass. Other countries use Google Search grounding. Requests can incur charges. Configure platform rate limits and spending alerts before public rollout. In-process limits reset on cold starts. Check each translation with native speakers before advertising full coverage. Audio, personal records and linked documents keep their original language.
 
 Test with a new browser profile. Guests should be redirected from lessons and quizzes to login. Sign in and complete a lesson in each language, verify saved progress and attempt a quiz. The static lesson files remain downloadable. Access checks govern navigation, and private data must remain protected by Supabase policies.
+
+## Lesson certificates
+
+Apply supabase/migrations/20261216010000_lesson_certificates.sql after the earlier migrations before enabling the new dashboard. This replaces the one-argument application function. Existing issued records and physical training remain valid. For new lessons, register a stable lesson ID, the official title and four two-option questions in certificate_lessons. A zero selects the first answer and a one selects the second. Rotate the sample keys and questions in a private deployment migration before using these assessments for high-stakes credentials. The seed data is public.

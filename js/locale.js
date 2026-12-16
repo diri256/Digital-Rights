@@ -25,7 +25,7 @@
   const bar = document.createElement('div');
   bar.className = 'nav-tools';
   bar.translate = false;
-  bar.innerHTML = '<a href="compass.html" aria-label="DIRI Compass"><span aria-hidden="true">✦ </span>DIRI Compass</a><select aria-label="Language"></select><span role="status"></span>';
+  bar.innerHTML = '<a href="compass.html" aria-label="DIRI Compass"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5Z" stroke-linejoin="round"/></svg><span>DIRI </span>Compass</a><select aria-label="Language"></select><span role="status"></span>';
   const header = document.querySelector('.header-inner') || document.querySelector('body > header');
   if (header) {
     const actions = header.querySelector('.header-actions');

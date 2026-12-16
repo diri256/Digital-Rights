@@ -2,8 +2,7 @@
 
 (function () {
   const sb = window.diriSupabase;
-  const REQUIRED_LESSONS = 9;
-  const PASS_PERCENTAGE = 70;
+
 
   function escapeHtml(value) {
     const div = document.createElement('div');
@@ -110,29 +109,6 @@
     }, null);
   }
 
-  function setWorkflowStep(name, state, detail) {
-    const step = document.querySelector('[data-certificate-step="' + name + '"]');
-    if (!step) return;
-    step.classList.remove('is-complete', 'is-current', 'is-locked', 'is-error');
-    step.classList.add('is-' + state);
-    const detailNode = step.querySelector('[data-certificate-step-detail]');
-    if (detailNode && detail) detailNode.textContent = detail;
-  }
-
-  function requestStateCopy(request, qualified) {
-    if (!request) {
-      return qualified
-        ? { title: 'Ready for DIRI verification', message: 'Confirm the full name for your certificate, then send your results to the DIRI team.' }
-        : { title: 'Keep learning', message: 'Complete all 9 lessons and pass an assessment with at least 70%.' };
-    }
-    if (request.status === 'pending') return { title: 'Verification requested', message: 'Your request is waiting for the DIRI team to begin its review.' };
-    if (request.status === 'under_review') return { title: 'DIRI is reviewing your results', message: 'Your identity, lesson completion and assessment result are being checked.' };
-    if (request.status === 'approved') return { title: 'Approved', message: 'Your certificate is being generated.' };
-    if (request.status === 'issued') return { title: 'Digital certificate issued', message: 'Your certificate is ready below. You can download it as a PDF or print it.' };
-    if (request.status === 'rejected') return { title: 'Verification needs attention', message: request.reviewer_notes || 'Review the requirements and submit a new request when ready.' };
-    return { title: formatStatus(request.status), message: request.reviewer_notes || 'Check this page for the latest certificate status.' };
-  }
-
   async function setupLearnerDashboard() {
     const dashboard = document.querySelector('[data-learner-dashboard]');
     if (!dashboard || !sb) return;
@@ -140,12 +116,20 @@
     if (!session || !session.user) return;
 
     const requestForm = document.querySelector('[data-certificate-request-form]');
-    const requestBox = requestForm && requestForm.closest('.certificate-request-box');
+    const picker = document.getElementById('certificate-lesson');
+    const assessment = document.getElementById('lesson-assessment');
+    const statusBox = document.querySelector('[data-certificate-request-status]');
+    const selectedId = new URLSearchParams(location.search).get('lesson');
+    const catalog = await sb.from('certificate_lessons').select('lesson_id,title,questions').order('title');
+    const lessons = catalog.data || [];
+    let sending = false;
+    let loaded = 0;
     const requestButton = requestForm && requestForm.querySelector('button[type="submit"]');
     const fullNameInput = requestForm && requestForm.querySelector('[name="full_learner_name"]');
     let pollTimer = null;
 
     async function loadDashboardData() {
+      const generation = ++loaded;
       const results = await Promise.all([
         sb.from('lesson_progress').select('lesson_id,status,completed_at').eq('user_id', session.user.id),
         sb.from('quiz_attempts').select('score,total_questions,status,created_at').eq('user_id', session.user.id).order('created_at', { ascending: false }),
@@ -155,6 +139,7 @@
         sb.from('profiles').select('username').eq('id', session.user.id).maybeSingle()
       ]);
 
+      if (generation !== loaded) return;
       const progressResult = results[0];
       const attemptsResult = results[1];
       const participationResult = results[2];
@@ -162,35 +147,21 @@
       const certificatesResult = results[4];
       const profileResult = results[5];
       const completedLessonIds = new Set((progressResult.data || []).filter(function (item) { return item.status === 'completed'; }).map(function (item) { return item.lesson_id; }));
-      const completedLessons = Math.min(REQUIRED_LESSONS, completedLessonIds.size);
-      const progressPercent = Math.round((completedLessons / REQUIRED_LESSONS) * 100);
+      const completedLessons = completedLessonIds.size;
+      const progressPercent = Math.round((completedLessons / Math.max(1,lessons.length)) * 100);
       const attempts = (attemptsResult.data || []).filter(function (attempt) { return attempt.status === 'completed'; });
       const bestAttempt = bestAssessment(attempts);
       const bestPercentage = bestAttempt && Number(bestAttempt.total_questions) > 0
         ? Math.round((Number(bestAttempt.score) / Number(bestAttempt.total_questions)) * 100)
         : 0;
-      const assessmentPassed = bestPercentage >= PASS_PERCENTAGE;
       const requests = requestsResult.data || [];
-      const latestRequest = requests[0] || null;
-      const activeRequest = requests.find(function (request) { return ['pending', 'under_review', 'approved', 'issued'].includes(request.status); }) || null;
       const certificates = certificatesResult.data || [];
-      const latestCertificate = certificates[0] || null;
-      const validCertificate = certificates.find(function (certificate) { return certificate.status === 'valid'; }) || null;
-      const revokedCertificate = latestCertificate && latestCertificate.status === 'revoked' ? latestCertificate : null;
-      const lessonsComplete = completedLessons === REQUIRED_LESSONS;
-      const qualified = lessonsComplete && assessmentPassed;
-      const certificateExists = Boolean(latestCertificate);
-      const requestSubmitted = Boolean(activeRequest) || certificateExists;
-      const reviewComplete = certificateExists || Boolean(activeRequest && ['approved', 'issued'].includes(activeRequest.status));
-      const certificateReady = Boolean(validCertificate);
-      const requestWorkflowReady = !requestsResult.error;
-      const canSubmitRequest = qualified && !requestSubmitted && requestWorkflowReady;
 
       const lessonStat = document.querySelector('[data-dashboard-stat="lessons"]');
       const quizCount = document.querySelector('[data-dashboard-stat="assessments"]');
       const bestScoreEl = document.querySelector('[data-dashboard-stat="best-score"]');
-      const pathwayStat = document.querySelector('[data-dashboard-stat="certificate-status"]');
-      if (lessonStat) lessonStat.textContent = completedLessons + ' / ' + REQUIRED_LESSONS;
+
+      if (lessonStat) lessonStat.textContent = lessons.length ? completedLessons + ' / ' + lessons.length : completedLessons;
       if (quizCount) quizCount.textContent = attempts.length;
       if (bestScoreEl) bestScoreEl.textContent = bestAttempt ? bestPercentage + '%' : '—';
 
@@ -219,50 +190,40 @@
         }).join('') : '<div class="dashboard-empty"><strong>No physical training recorded yet.</strong><p>If you attend a DIRI training, it will appear here under this same account.</p></div>';
       }
 
-      const assessmentDetail = bestAttempt
-        ? 'Best result: ' + bestPercentage + '% (pass mark ' + PASS_PERCENTAGE + '%)' + (!lessonsComplete && assessmentPassed ? ' · Complete lessons first' : '')
-        : 'Pass mark: ' + PASS_PERCENTAGE + '%';
-      const requestDetail = activeRequest
-        ? 'Sent ' + formatDate(activeRequest.created_at)
-        : (certificateExists ? 'Verification completed' : (latestRequest && latestRequest.status === 'rejected' ? 'A new request can be submitted' : 'Available after qualification'));
-      setWorkflowStep('lessons', lessonsComplete ? 'complete' : 'current', completedLessons + ' of ' + REQUIRED_LESSONS + ' completed');
-      setWorkflowStep('assessment', lessonsComplete ? (assessmentPassed ? 'complete' : 'current') : 'locked', assessmentDetail);
-      setWorkflowStep('request', requestSubmitted ? 'complete' : (latestRequest && latestRequest.status === 'rejected' ? 'error' : (qualified ? 'current' : 'locked')), requestDetail);
-      setWorkflowStep('review', reviewComplete ? 'complete' : (requestSubmitted ? 'current' : 'locked'), activeRequest ? formatStatus(activeRequest.status) : (reviewComplete ? 'Approved by DIRI' : 'Identity and results checked'));
-      setWorkflowStep('issued', certificateReady ? 'complete' : (revokedCertificate ? 'error' : (reviewComplete ? 'current' : 'locked')), validCertificate ? validCertificate.certificate_number : (revokedCertificate ? 'Certificate revoked' : (reviewComplete ? 'Preparing your digital certificate' : 'Download your digital certificate')));
-
-      const displayRequest = activeRequest || latestRequest;
-      const state = validCertificate
-        ? { title: 'Digital certificate issued', message: 'Your certificate is ready below. Open it to download as a PDF or print it.' }
-        : (revokedCertificate
-          ? { title: 'Certificate revoked', message: revokedCertificate.revocation_reason || 'This certificate is no longer valid. Contact DIRI for assistance.' }
-          : requestStateCopy(displayRequest, qualified));
-      const statusBox = document.querySelector('[data-certificate-request-status]');
-      if (statusBox) statusBox.innerHTML = '<strong>' + escapeHtml(state.title) + '</strong><p>' + escapeHtml(state.message) + '</p>';
-
-      const statusLabel = validCertificate ? 'Issued' : (revokedCertificate ? 'Revoked' : (activeRequest ? formatStatus(activeRequest.status) : (latestRequest && latestRequest.status === 'rejected' ? 'Action needed' : (qualified ? 'Ready to request' : 'Learning'))));
-      const badge = document.querySelector('[data-certificate-pathway-badge]');
-      if (badge) {
-        badge.textContent = statusLabel;
-        badge.dataset.status = validCertificate ? 'issued' : (revokedCertificate ? 'revoked' : (activeRequest ? activeRequest.status : (latestRequest ? latestRequest.status : 'learning')));
+      const available = lessons.filter(item => completedLessonIds.has(item.lesson_id));
+      const choice = picker.value || selectedId;
+      picker.replaceChildren(...available.map(item => new Option(item.title,item.lesson_id)));
+      if (available.some(item => item.lesson_id === choice)) picker.value = choice;
+      const unavailable = catalog.error || progressResult.error || requestsResult.error || certificatesResult.error;
+      picker.disabled = !!unavailable || !available.length || sending;
+      if (!available.length) picker.add(new Option('No completed lessons yet',''));
+      function displayLesson() {
+        const lesson = available.find(item => item.lesson_id === picker.value);
+        const application = requests.find(item => item.lesson_id === picker.value && item.pathway === 'online');
+        const issued = certificates.find(item => item.request_id && item.request_id === application?.id);
+        const closed = !application || ['rejected','cancelled'].includes(application.status);
+        requestForm.hidden = !!unavailable || !lesson || !closed;
+        requestButton.disabled = requestForm.hidden || sending;
+        if (unavailable) statusBox.textContent = 'Lesson certificates are temporarily unavailable.';
+        else if (!lesson) statusBox.textContent = 'Finish one lesson to unlock its certificate assessment.';
+        else if (issued) statusBox.textContent = formatStatus(issued.status) + ' · ' + issued.certificate_number + ' · See My digital certificates below.';
+        else if (!closed) statusBox.textContent = 'Request status: ' + formatStatus(application.status);
+        else statusBox.textContent = application?.reviewer_notes || 'Complete this short assessment to request your certificate.';
+        if (requestForm.hidden || assessment.dataset.lesson === picker.value) return;
+        assessment.dataset.lesson = picker.value;
+        assessment.innerHTML = lesson.questions.map(([question,...options],i) =>
+          '<fieldset><legend>' + (i+1) + '. ' + escapeHtml(question) + '</legend>' +
+          options.map((answer,j) => '<label><input required type="radio" name="q' + i + '" value="' + j + '"> ' + escapeHtml(answer) + '</label>').join('') +
+          '</fieldset>').join('');
       }
-      if (pathwayStat) pathwayStat.textContent = statusLabel;
-
-      if (fullNameInput && !fullNameInput.value) {
-        fullNameInput.value = (displayRequest && displayRequest.full_learner_name) || (profileResult.data && profileResult.data.username) || '';
-      }
-      if (requestForm) requestForm.hidden = !canSubmitRequest;
-      if (requestBox) requestBox.classList.toggle('is-request-ready', canSubmitRequest);
-      if (fullNameInput) fullNameInput.disabled = !canSubmitRequest;
-      if (requestButton) {
-        requestButton.disabled = !canSubmitRequest;
-        requestButton.textContent = activeRequest ? 'Verification Already Requested' : (validCertificate ? 'Certificate Issued' : (latestRequest && latestRequest.status === 'rejected' ? 'Submit New Verification Request' : 'Request DIRI Verification'));
-      }
+      picker.onchange = displayLesson;
+      displayLesson();
+      if (!fullNameInput.value) fullNameInput.value = profileResult.data?.username || '';
 
       const certificateList = document.querySelector('[data-certificate-list]');
       if (certificateList) {
         certificateList.innerHTML = certificates.length ? certificates.map(renderCertificate).join('') :
-          '<div class="dashboard-empty"><strong>No digital certificate has been issued yet.</strong><p>Complete the steps above. A certificate appears here only after DIRI verifies and approves the request.</p></div>';
+          '<div class="dashboard-empty"><strong>No digital certificate has been issued yet.</strong><p>Approved certificates appear here.</p></div>';
         if (window.QRCode) {
           certificateList.querySelectorAll('[data-certificate-qr]').forEach(function (node) {
             new window.QRCode(node, { text: node.dataset.value, width: 86, height: 86, correctLevel: window.QRCode.CorrectLevel.M });
@@ -270,11 +231,7 @@
         }
       }
 
-      if (progressResult.error || requestsResult.error) {
-        if (statusBox) statusBox.innerHTML = '<strong>Certificate workflow needs setup</strong><p>The new certificate database migration has not been applied yet. Contact the DIRI administrator.</p>';
-      }
-
-      const shouldPoll = activeRequest && ['pending', 'under_review', 'approved'].includes(activeRequest.status);
+      const shouldPoll = requests.some(item => ['pending','under_review','approved'].includes(item.status));
       if (shouldPoll && !pollTimer) pollTimer = window.setInterval(loadDashboardData, 20000);
       if (!shouldPoll && pollTimer) {
         window.clearInterval(pollTimer);
@@ -285,18 +242,28 @@
     if (requestForm) {
       requestForm.addEventListener('submit', async function (event) {
         event.preventDefault();
-        const name = fullNameInput.value.trim();
-        requestButton.disabled = true;
-        requestButton.textContent = 'Sending request...';
-        const result = await sb.rpc('request_diri_certificate', { p_full_learner_name: name });
-        if (result.error) {
-          const statusBox = document.querySelector('[data-certificate-request-status]');
-          if (statusBox) statusBox.innerHTML = '<strong>Request not sent</strong><p>' + escapeHtml(result.error.message) + '</p>';
-          requestButton.disabled = false;
-          requestButton.textContent = 'Request DIRI Verification';
-          return;
+        if (sending || !picker.value) return;
+        const answers = new FormData(requestForm);
+        sending = true;
+        picker.disabled = requestButton.disabled = true;
+        requestButton.textContent = 'Checking answers…';
+        try {
+          const result = await sb.rpc('request_lesson_certificate', {
+            p_lesson_id: picker.value,
+            p_full_learner_name: fullNameInput.value.trim(),
+            p_answers: [0,1,2,3].map(i => answers.get('q'+i)).join('')
+          });
+          if (result.error) throw result.error;
+          await loadDashboardData();
+        } catch (error) {
+          statusBox.textContent = error.message;
+          statusBox.scrollIntoView({block:'center'});
+        } finally {
+          sending = false;
+          picker.disabled = false;
+          requestButton.disabled = requestForm.hidden;
+          requestButton.textContent = 'Submit for review';
         }
-        await loadDashboardData();
       });
     }
 

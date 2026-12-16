@@ -4996,3 +4996,11 @@ html[data-a11y-color="high"] .hero { background-image: none !important; }
   .home-intro .btn {width:100%}
   .more-actions {gap:16px}
 }
+
+.certification-workflow > label {display:block;font-weight:700;margin:18px 0 6px}
+#certificate-lesson {margin-bottom:18px;max-width:100%}
+#lesson-assessment fieldset {border:0;border-bottom:1px solid #c4d6e2;padding:12px 0;min-width:0;margin-bottom:16px}
+#lesson-assessment legend {font-weight:700;color:#082942}
+#lesson-assessment label {display:block;padding:7px 0;cursor:pointer}
+#lesson-assessment input {accent-color:#00665e}
+#certification-workflow-title {scroll-margin-top:100px}

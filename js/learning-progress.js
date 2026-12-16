@@ -51,6 +51,14 @@
         '<a href="login.html?redirect=learn.html">Sign in to track progress &rarr;</a>';
     }
 
+    function certificateLink(id) {
+      const link = document.createElement('a');
+      link.className = 'lesson-certificate-link';
+      link.href = 'profile.html?lesson=' + encodeURIComponent(id) + '#certification-workflow-title';
+      link.textContent = 'Lesson certificate →';
+      return link;
+    }
+
     function refreshLibraryProgress() {
       const completedCount = requiredLessonIds.filter(function (id) { return completedLessons.has(id); }).length;
       document.querySelectorAll('[data-lesson-id]').forEach(function (card) {
@@ -66,6 +74,9 @@
           }
           const startButton = card.querySelector('[data-open-lesson]');
           if (startButton) startButton.textContent = 'Review lesson';
+          if (body && !body.querySelector('.lesson-certificate-link')) {
+            body.append(certificateLink(id));
+          }
         } else if (badge) {
           badge.remove();
         }
@@ -87,7 +98,7 @@
       if (!activeLessonId) return;
       if (completedLessons.has(activeLessonId)) {
         completionTitle.textContent = 'Lesson completed';
-        completionDetail.textContent = 'This lesson is saved in your DIRI learning record.';
+        completionDetail.replaceChildren(certificateLink(activeLessonId));
         completeButton.textContent = 'Completed';
         completeButton.disabled = true;
         return;

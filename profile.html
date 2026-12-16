@@ -55,24 +55,21 @@
 
     <section class="dashboard-summary">
       <article><strong data-dashboard-stat="lessons">0 / 9</strong><span>Lessons completed</span></article>
-      <article><strong data-dashboard-stat="assessments">0</strong><span>Assessments completed</span></article>
+      <article><strong data-dashboard-stat="assessments">0</strong><span>Weekly quizzes completed</span></article>
       <article><strong data-dashboard-stat="best-score">—</strong><span>Best quiz score</span></article>
     </section>
 
     <section class="dashboard-panel certification-workflow" aria-labelledby="certification-workflow-title">
-      <div class="dashboard-panel-heading"><div><p class="section-tag">Digital certificate pathway</p><h2 id="certification-workflow-title" class="heading-sm">From learning to an issued certificate</h2></div><span class="certificate-pathway-badge" data-certificate-pathway-badge>Learning</span></div>
-      <ol class="certification-steps" aria-label="Certificate progress">
-        <li data-certificate-step="lessons"><span>1</span><div><strong>Complete all lessons</strong><small data-certificate-step-detail>0 of 9 completed</small></div></li>
-        <li data-certificate-step="assessment"><span>2</span><div><strong>Pass the assessment</strong><small data-certificate-step-detail>At least 70%</small></div></li>
-        <li data-certificate-step="request"><span>3</span><div><strong>Request verification</strong><small data-certificate-step-detail>Available after qualification</small></div></li>
-        <li data-certificate-step="review"><span>4</span><div><strong>DIRI team review</strong><small data-certificate-step-detail>Identity and results checked</small></div></li>
-        <li data-certificate-step="issued"><span>5</span><div><strong>Certificate issued</strong><small data-certificate-step-detail>Download your digital certificate</small></div></li>
-      </ol>
+      <h2 id="certification-workflow-title" class="heading-sm">Earn a lesson certificate</h2>
+      <p>Choose a completed lesson. Answer at least 3 of 4 questions correctly to send your request for review. Each optional certificate costs <strong data-certificate-fee>US$10</strong>.</p>
+      <label for="certificate-lesson">Completed lesson</label>
+      <select class="form-input" id="certificate-lesson" disabled></select>
       <div class="certificate-request-box">
-        <div data-certificate-request-status role="status" aria-live="polite"><strong>Keep learning</strong><p>Complete the requirements above to request verification.</p></div>
+        <div data-certificate-request-status role="status" aria-live="polite">Loading your lessons…</div>
         <form data-certificate-request-form hidden>
+          <div id="lesson-assessment"></div>
           <div class="form-group"><label for="certificate-full-learner-name">Full name for the certificate</label><input id="certificate-full-learner-name" class="form-input" name="full_learner_name" type="text" minlength="2" maxlength="120" autocomplete="name" required></div>
-          <button class="btn btn-primary" type="submit" disabled>Request DIRI Verification</button>
+          <button class="btn btn-primary" type="submit" disabled>Submit for review</button>
         </form>
       </div>
     </section>
@@ -148,7 +145,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="js/supabase.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/commercialization.js"></script>
+  <script src="js/commercialization.js?v=lessons"></script>
   <script src="js/accessibility-reader.js"></script>
 <script src="js/locale.js?v=nav1" defer></script>
 </body>

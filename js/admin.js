@@ -359,8 +359,8 @@
       }
       if (request.status === 'issued' && request.certificate_id) actions = '<span class="body-sm">Certificate issued</span>';
       if (!actions) actions = '<span class="body-sm">No action available</span>';
-      return '<tr><td><strong>' + escHtml(request.full_learner_name) + '</strong><div class="body-sm">Online learner</div></td>' +
-        '<td><strong>' + Number(evidence.completed_lessons || 0) + ' / ' + Number(evidence.required_lessons || 9) + ' lessons</strong><div class="body-sm">Assessment: ' + (evidence.assessment_passed ? 'Passed' : 'Not passed') + '</div></td>' +
+      return '<tr><td><strong>' + escHtml(request.full_learner_name) + '</strong><div class="body-sm">' + escHtml(request.certificate_title) + '</div></td>' +
+        '<td><strong>' + Number(evidence.completed_lessons || 0) + ' / ' + Number(evidence.required_lessons || 9) + ' lessons</strong><div class="body-sm">Assessment: ' + (request.lesson_id ? Number(evidence.score) + '/4' : (evidence.assessment_passed ? 'Passed' : 'Not passed')) + '</div></td>' +
         '<td>' + escHtml(new Date(request.created_at).toLocaleString('en-UG')) + '</td>' +
         '<td><span class="certificate-pathway-badge" data-status="' + escHtml(request.status) + '">' + escHtml(request.status.replaceAll('_', ' ')) + '</span>' +
         (request.reviewer_notes ? '<div class="body-sm">' + escHtml(request.reviewer_notes) + '</div>' : '') + '</td><td>' + actions + '</td></tr>';
