@@ -511,10 +511,15 @@ h1, h2, h3, h4, h5, h6 {
   transition: all var(--transition-fast);
 }
 
-.mobile-nav a:hover,
-.mobile-nav a.active {
+.mobile-nav a:not(.btn):hover,
+.mobile-nav a:not(.btn).active {
   background-color: rgba(255, 255, 255, 0.88);
   color: var(--color-navy);
+}
+
+.mobile-nav a.btn-primary {
+  color: var(--color-white);
+  font-weight: 700;
 }
 
 .mobile-nav .mobile-actions {
