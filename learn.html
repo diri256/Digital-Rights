@@ -28,8 +28,9 @@
   <link rel="stylesheet" href="css/style.css">
 <style id="lesson-lock">body{display:none!important}</style>
   <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/learn.css">
 </head>
-<body>
+<body class="learning">
 
   <!-- HEADER -->
   <header class="header" role="banner">
@@ -70,34 +71,13 @@
   </header>
 
   <!-- PAGE HEADER -->
-  <section class="page-header">
+  <section class="library-hero">
     <div class="container">
-      <div class="page-header-inner animate-in">
-        <span class="section-tag">Start Learning</span>
-        <h1 class="heading-lg">Master digital rights, one lesson at a time</h1>
-        <p class="body-lg">Short, practical learning cards designed to make internet governance and digital rights accessible to every young Ugandan.</p>
+      <div>
+        <span class="library-label">DIRI Learning</span>
+        <h1>Build your digital skills.</h1>
+        <p>Choose a lesson, work through the cards and save your progress.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- FILTERS -->
-  <section class="page-content">
-    <div class="container">
-      <div class="animate-in">
-        <div class="search-bar" role="search">
-          <input type="search" placeholder="Search lessons..." aria-label="Search lessons" autocomplete="off" data-topic-search>
-          <button class="btn btn-primary" type="button" data-topic-search-button>Search</button>
-        </div>
-        <div class="filter-tabs" data-filter-target="topics-grid">
-          <button class="filter-tab active">All</button>
-          <button class="filter-tab">Privacy</button>
-          <button class="filter-tab">Security</button>
-          <button class="filter-tab">Governance</button>
-          <button class="filter-tab">AI</button>
-          <button class="filter-tab">Rights</button>
-        </div>
-      </div>
-
       <div class="course-library-progress hidden" data-course-library-progress aria-live="polite">
         <div>
           <strong><span data-library-completed>0</span> of 9 lessons completed</strong>
@@ -107,159 +87,158 @@
         <a href="profile.html">View certificate pathway &rarr;</a>
       </div>
 
+    </div>
+  </section>
+  <section class="library-main">
+    <div class="container">
+      <div class="library-tools">
+        <h2>Explore lessons</h2>
+        <div class="search-bar" role="search">
+          <input type="search" placeholder="Search lessons..." aria-label="Search lessons" autocomplete="off" data-topic-search>
+          <button class="btn btn-primary" type="button" data-topic-search-button>Search</button>
+        </div>
+        <div class="filter-tabs" data-filter-target="topics-grid">
+          <button data-category="all" class="filter-tab active">All</button>
+          <button data-category="privacy" class="filter-tab">Privacy</button>
+          <button data-category="security" class="filter-tab">Security</button>
+          <button data-category="governance" class="filter-tab">Governance</button>
+          <button data-category="ai" class="filter-tab">AI</button>
+          <button data-category="rights" class="filter-tab">Rights</button>
+        </div>
+      </div>
+
       <!-- TOPICS GRID -->
       <div class="topics-grid stagger-children" id="topics-grid">
         <article class="topic-card" data-category="privacy" data-lesson-id="privacy">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?q=80&w=1600&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>01</span><svg viewBox="0 0 48 48"><path d="M13 20V14a11 11 0 0 1 22 0v6M9 20h30v23H9zM24 29v6"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Privacy</span>
             <h3>Online Privacy & Data Protection</h3>
             <p>Learn how your personal data is collected, used, and protected online. Understand your privacy rights under Ugandan law.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 20 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>20 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="privacy">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="security" data-lesson-id="cybersecurity">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1600&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>02</span><svg viewBox="0 0 48 48"><path d="M24 4l17 6v12q-1 15-17 22Q8 37 7 22V10zM16 23l6 6 11-12"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Security</span>
             <h3>Cybersecurity Fundamentals</h3>
             <p>Understand common cyber threats, how to protect yourself from attacks, and best practices for staying safe online.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 30 min</span>
-              <span style="margin-left:auto;color:var(--color-navy);">&#x2B50; Intermediate</span>
+              <span>4 flashcards</span>
+              <span>30 min</span>
+              <span style="margin-left:auto;color:var(--color-navy);">Intermediate</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="cybersecurity">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="governance" data-lesson-id="governance">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1400&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>03</span><svg viewBox="0 0 48 48"><path d="M44 24a20 20 0 1 1-40 0 20 20 0 1 1 40 0M4 24h40M24 4q-18 20 0 40 18-20 0-40"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Governance</span>
             <h3>Internet Governance</h3>
             <p>Explore how the internet is managed, who makes the rules, and how policy decisions affect your online experience.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 25 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>25 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="governance">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="ai" data-lesson-id="ai">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>04</span><svg viewBox="0 0 48 48"><path d="M20 5q2 15 16 18-14 3-16 19Q17 26 3 23 17 20 20 5ZM38 4v12M32 10h12M38 32v10M33 37h10"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">AI Policy</span>
             <h3>Artificial Intelligence & Policy</h3>
             <p>Learn how AI systems work, the ethical concerns around them, and what regulations are being developed in East Africa.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 20 min</span>
-              <span style="margin-left:auto;color:var(--color-navy);">&#x2B50; Advanced</span>
+              <span>4 flashcards</span>
+              <span>20 min</span>
+              <span style="margin-left:auto;color:var(--color-navy);">Advanced</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="ai">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="rights" data-lesson-id="rights">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1400&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>05</span><svg viewBox="0 0 48 48"><path d="M5 18h11L40 7v31L16 28H5zM11 29l4 13h7l-4-13M16 18v10"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Rights</span>
             <h3>Digital Rights & Freedoms</h3>
             <p>Understand your fundamental digital rights â€” freedom of expression, access to information, and assembly online.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 25 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>25 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="rights">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="security" data-lesson-id="scams">
-          <div class="topic-image">
-            <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?q=80&w=1600&auto=format&fit=crop">
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>06</span><svg viewBox="0 0 48 48"><path d="M24 5 45 42H3zM24 18v11M24 35v1"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Security</span>
             <h3>Online Scams & Fraud Prevention</h3>
             <p>Identify common online scams in Uganda, from phishing to SIM swap fraud, and learn how to protect yourself.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 20 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>20 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="scams">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="rights" data-lesson-id="identity">
-          <div class="topic-image">
-            <div class="topic-pattern"></div>
-            &#x1F4BB;
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>07</span><svg viewBox="0 0 48 48"><path d="M4 9h40v30H4zM21 21a5 5 0 1 1-10 0 5 5 0 0 1 10 0M8 33q8-11 16 0M29 19h10M29 26h7"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Rights</span>
             <h3>Digital Identity & Citizenship</h3>
             <p>Explore what digital identity means, how national ID systems work online, and your rights around digital identity.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 15 min</span>
-              <span style="margin-left:auto;color:var(--color-navy);">&#x2B50; Intermediate</span>
+              <span>4 flashcards</span>
+              <span>15 min</span>
+              <span style="margin-left:auto;color:var(--color-navy);">Intermediate</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="identity">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="privacy" data-lesson-id="mobile-money">
-          <div class="topic-image">
-            <div class="topic-pattern"></div>
-            &#x1F4F1;
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>08</span><svg viewBox="0 0 48 48"><path d="M6 13l27-8v8M6 13h36v27H6zM42 21H28v10h14M34 26h1"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Privacy</span>
             <h3>Mobile Money & Financial Privacy</h3>
             <p>Learn how to protect your mobile money transactions, understand financial data rights, and avoid common risks.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 15 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>15 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="mobile-money">Start lesson</button>
           </div>
         </article>
 
         <article class="topic-card" data-category="governance" data-lesson-id="misinformation">
-          <div class="topic-image">
-            <div class="topic-pattern"></div>
-            &#x1F4FA;
-          </div>
+          <div class="topic-image" aria-hidden="true" translate="no"><span>09</span><svg viewBox="0 0 48 48"><path d="M34 19A15 15 0 1 1 4 19a15 15 0 1 1 30 0M30 30l13 13M12 19l5 5 9-10"/></svg></div>
           <div class="topic-body">
             <span class="topic-tag">Governance</span>
             <h3>Misinformation & Media Literacy</h3>
             <p>Understand how misinformation spreads, how to fact-check content, and your role in stopping false information.</p>
             <div class="topic-meta">
-              <span>&#x1F0CF; 4 flashcards</span>
-              <span>&#x23F1; 20 min</span>
-              <span style="margin-left:auto;color:var(--color-teal);">&#x2B50; Beginner</span>
+              <span>4 flashcards</span>
+              <span>20 min</span>
+              <span style="margin-left:auto;color:var(--color-teal);">Beginner</span>
             </div>
             <button class="btn btn-primary topic-start" type="button" data-open-lesson="misinformation">Start lesson</button>
           </div>
@@ -407,7 +386,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.min.js"></script>
   <script src="js/supabase.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=library"></script>
   <script src="js/learning-progress.js"></script>
   <script src="js/accessibility-reader.js"></script>
 <script src="js/member.js"></script>

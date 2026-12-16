@@ -3,6 +3,21 @@
   left:calc(50% + min(26vw,450px)); transform:translateX(-50%);
   bottom:max(-6vw,-100px); fill:none; stroke-linecap:round;
 }
+@media(min-width:851px){
+  .hero.home-intro{
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    background-position:center, calc(50% + min(26vw,450px)) 50%, center;
+  }
+  .hero.home-intro .earth-routes{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+  .homepage .home-intro::after{
+    display:block;
+    background:linear-gradient(transparent 78%,#031329 100%);
+  }
+}
+.homepage .home-greeting{color:#8cf6dc;font-size:1.1rem;margin-bottom:16px}
 .earth-routes path {animation:transmit 8s linear var(--delay) infinite}
 .earth-routes .trail {stroke:#44ffdf;stroke-width:3;stroke-dasharray:12 120;filter:drop-shadow(0 0 6px cyan)}
 .earth-routes .spark {stroke:white;stroke-width:7;stroke-dasharray:.5 120;filter:drop-shadow(0 0 5px #39ffff)}
@@ -19,7 +34,21 @@
   46%,100% {r:34px;opacity:0}
 }
 @media(max-width:850px){
-  .earth-routes {left:50%;bottom:-16vw;width:min(128vw,810px);max-width:none}
+  .hero.home-intro {
+    min-height:100svh;
+    --globe-width:min(114vw,660px);
+    --globe-top:calc(var(--header-height) - min(7vw,44px));
+    --copy-start:calc(var(--header-height) + min(65vw,370px));
+    padding:var(--copy-start) 0 52px;
+    background-size:100% 100%,var(--globe-width) auto,cover;
+    background-position:center,center top var(--globe-top),center;
+    background-image:linear-gradient(transparent calc(var(--copy-start) - 70px),#031329 var(--copy-start)),url('../assets/compass-earth.webp'),radial-gradient(ellipse at center top,#064076,#031329 55%);
+  }
+  .earth-routes {left:50%;top:var(--globe-top);bottom:auto;width:var(--globe-width);max-width:none;mask-image:linear-gradient(black 68%,transparent 81%)}
+  html.diri-a11y-hide-images .hero.home-intro {padding-top:calc(var(--header-height) + 40px)}
+}
+@media(max-width:520px){
+  .home-intro .more-actions{padding-right:42px}
 }
 @media(prefers-reduced-motion:reduce){.earth-routes{display:none}}
 .diri-a11y-stop-animations .earth-routes,.diri-a11y-hide-images .earth-routes,

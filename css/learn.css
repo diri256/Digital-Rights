@@ -1,0 +1,61 @@
+.learning{background:#f6fafb}
+.library-hero{
+  background:linear-gradient(95deg,#031329 20%,#03132999 85%),url('../assets/compass-earth.webp') right center / 700px auto no-repeat,#031329;
+  color:white;
+  padding:calc(var(--header-height) + 52px) 0 52px;
+}
+.library-hero .container,.library-tools{display:grid;grid-template-columns:1fr minmax(320px,35%);align-items:center;gap:28px}
+.library-label{color:#65efd3;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:750}
+.library-hero h1,.library-tools h2,.learning .lesson-player-header h2{
+  font:700 clamp(2.25rem,4.7vw,4.3rem)/1.08 Georgia,serif;
+  letter-spacing:-.04em;
+}
+.library-hero h1{color:white;margin:12px 0}
+.library-hero p{max-width:50ch;color:#d3e4f3;line-height:1.6;margin:0}
+.learning .course-library-progress{
+  margin:0;grid-template-columns:1fr;padding:24px;border-radius:20px;
+  background:#082942eb;color:white;border:1px solid #50808f;
+}
+.learning .course-library-progress strong,.learning .course-library-progress strong [data-library-completed]{color:white;font-size:1.1rem}
+.learning .course-library-progress>div:first-child strong [data-library-completed]{color:#65efd3;font-size:1.15rem}
+.course-library-progress>div:first-child>span{color:#d6e9f5}
+.course-library-progress a{color:#65efd3;font-weight:650;font-size:.9rem}
+.course-library-progress-track{background:#426076}
+.course-library-progress-track span{background:#65efd3}
+.library-main{padding:42px 0 80px}
+.library-tools h2,.learning .lesson-player-header h2{font-size:clamp(2rem,3vw,3rem)}
+.library-tools .search-bar{margin:0;gap:6px}
+.library-tools input{min-width:0;background:white}
+.library-tools .filter-tabs{grid-column:1/-1;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.learning .filter-tab{border-radius:30px;padding:9px 18px;background:white;border:1px solid #cddfe6;color:#123752}
+.learning .filter-tab.active,.learning .filter-tab:hover{color:white;background:#082942;border-color:#082942}
+.library-main .btn-primary{background:#082942;border-radius:12px;color:white}
+.library-main .btn-primary:hover{background:#00665e}
+.learning .topic-card{--paper:#cbf6e9;--ink:#074943;border-radius:22px;box-shadow:0 6px 20px #052b4408}
+.topic-card[data-category=security]{--paper:#dbe8ff;--ink:#143d81}
+.topic-card[data-category=governance]{--paper:#fff0c8;--ink:#644409}
+.topic-card[data-category=ai]{--paper:#e7dfff;--ink:#4b3383}
+.topic-card[data-category=rights]{--paper:#ffded2;--ink:#742d18}
+.learning .topic-image{
+  height:124px;padding:24px;justify-content:space-between;
+  color:var(--ink);background:repeating-radial-gradient(circle at 87% 54%,transparent 0 16px,#ffffff70 17px 18px),var(--paper);
+}
+.topic-image span{font:italic 700 3.4rem Georgia,serif;letter-spacing:-.06em}
+.topic-image svg{width:64px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1;fill:none}
+.learning .topic-tag{color:var(--ink);background:var(--paper);border-radius:8px}
+.learning .lesson-complete-badge{position:absolute;top:12px;right:12px;background:white;color:#005747}
+.learning .topic-body h3{font-size:1.32rem;line-height:1.25}
+.learning .topic-body .topic-meta{flex-wrap:wrap;gap:8px;padding-bottom:0}
+.learning .topic-meta span:last-child{color:#24557a!important}
+.learning .flashcard{background:radial-gradient(ellipse at right top,#104d67,transparent 80%),#031329}
+.learning .flashcard-side-label{color:#65efd3}
+.learning .footer{background:#031329}
+@media(max-width:850px){
+  .library-hero .container,.library-tools{grid-template-columns:100%;gap:20px}
+  .library-hero{padding:calc(var(--header-height) + 32px) 0 28px}
+  .learning .course-library-progress{padding:18px;gap:12px}
+  .library-main{padding-top:28px}
+  .learning .filter-tab{padding:8px 14px}
+  .learning .topic-image{height:102px}
+  .learning .topic-body{padding:20px}
+}

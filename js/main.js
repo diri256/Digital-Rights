@@ -724,7 +724,7 @@ document.addEventListener('DOMContentLoaded', function () {
       tab.addEventListener('click', function () {
         filterTabs.forEach(function (item) { item.classList.remove('active'); });
         tab.classList.add('active');
-        activeTopicCategory = normaliseSearchText(tab.textContent);
+        activeTopicCategory = tab.dataset.category || normaliseSearchText(tab.textContent);
         applyTopicFilters(true);
       });
     });
