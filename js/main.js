@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Auto-reply after a brief delay
       const botReplies = [
-        "Great question! Digital rights protect your freedom and privacy online. In Uganda, the Data Protection and Privacy Act (2019) is a key law to know about. Want me to explain more?",
+        "Great question! Digital rights protect your freedom and privacy online. Privacy laws vary by country. Which country would you like to explore?",
         "That's an important topic! Online safety starts with strong passwords, two-factor authentication, and being careful about what you share. I can walk you through best practices.",
         "Good one! Cybersecurity is about protecting your devices and data from threats. Think of it as digital self-defense. Would you like specific tips?",
         "That's relevant! Data protection laws give you rights over your personal information — including the right to know what data is collected and to request its deletion.",
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ['Internet governance', 'Internet governance covers the shared rules, standards, policies, and decisions that shape how the internet develops and is used.'],
         ['The people involved', 'No single person governs the internet. Governments, companies, civil society, technical bodies, researchers, and users all influence it.'],
         ['The multistakeholder approach', 'Different affected groups participate in discussion and decision-making instead of leaving every choice to one institution.'],
-        ['The value of participation', 'Internet policy affects access, affordability, privacy, expression, safety, innovation, and opportunities for education and work in Uganda.']
+        ['The value of participation', 'Internet policy affects access, affordability, privacy, expression, safety, innovation, and opportunities for education and work around the world.']
       ]
     },
     ai: {
