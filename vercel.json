@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "diriuganda.online" }],
+      "destination": "https://www.getdiri.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.diriuganda.online" }],
+      "destination": "https://www.getdiri.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/verify/:certificate_id", "destination": "/verify.html?id=:certificate_id" },
     { "source": "/certificate/:certificate_id", "destination": "/certificate.html?id=:certificate_id" }
