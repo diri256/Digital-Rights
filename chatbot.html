@@ -22,7 +22,7 @@
 
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=chat2">
   <link rel="stylesheet" href="css/navigation.css">
 </head>
 <body>
@@ -66,85 +66,35 @@
   </header>
 
   <!-- CHATBOT PAGE -->
-  <section class="chatbot-container">
-    <!-- Info Panel -->
-    <div class="animate-in">
-      <div class="chatbot-info">
-        <span class="section-tag">AI Assistant</span>
-        <h1 class="heading-lg">Ask Mr. DIRI anything about digital rights</h1>
-        <p class="body-lg">Ask about digital rights anywhere in the world. Include a country or region for questions about local laws. Chat here or continue on WhatsApp.</p>
-        <div class="ai-reliability-notice" role="note">
-          <strong>Mr. DIRI can make mistakes.</strong>
-          <span>It provides general education, not legal advice, emergency assistance, or a replacement for a qualified expert. Please report answers that seem incorrect.</span>
-        </div>
-
-        <div class="chatbot-features" style="margin-top: var(--space-6);">
-          <span>Data Protection</span>
-          <span>Online Safety</span>
-          <span>Cybersecurity</span>
-          <span>Internet Governance</span>
-          <span>AI Policy</span>
-          <span>WhatsApp</span>
-          <span>Local Languages</span>
-        </div>
-
-        <div style="margin-top: var(--space-8); padding: var(--space-6); background-color: var(--color-light); border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
-          <h4 style="font-size: var(--font-size-sm); margin-bottom: var(--space-3);">Example questions you can ask</h4>
-          <ul style="display: flex; flex-direction: column; gap: var(--space-2);">
-            <li style="font-size: var(--font-size-sm); color: var(--color-dark-secondary);">&ldquo;How do privacy rights differ between Kenya and Brazil?&rdquo;</li>
-            <li style="font-size: var(--font-size-sm); color: var(--color-dark-secondary);">&ldquo;How do I protect myself from online scams?&rdquo;</li>
-            <li style="font-size: var(--font-size-sm); color: var(--color-dark-secondary);">&ldquo;What are my digital rights?&rdquo;</li>
-            <li style="font-size: var(--font-size-sm); color: var(--color-dark-secondary);">&ldquo;How does AI affect my privacy?&rdquo;</li>
-            <li style="font-size: var(--font-size-sm); color: var(--color-dark-secondary);">&ldquo;What is internet governance?&rdquo;</li>
-          </ul>
+  <main class="chatbot-container">
+    <div class="chat-window">
+      <div class="chat-window-header">
+        <div class="chat-avatar">D</div>
+        <div>
+          <h1 class="chat-name">Mr. DIRI</h1>
+          <div class="chat-status">Online &middot; Digital Rights Assistant</div>
         </div>
       </div>
-    </div>
 
-    <!-- Chat Window -->
-    <div class="animate-in animate-in-delay-1">
-      <div class="chat-window">
-        <div class="chat-window-header">
-          <div class="chat-avatar">D</div>
+      <div class="chat-messages" id="chatMessages">
+        <!-- Welcome message (pre-loaded) -->
+        <div class="chat-message bot">
+          <div class="msg-avatar">D</div>
           <div>
-            <div class="chat-name">Mr. DIRI</div>
-            <div class="chat-status">Online &middot; Digital Rights Assistant</div>
+            <div class="msg-bubble">Hi, I'm Mr. DIRI. What would you like to know about digital rights or online safety?</div>
+            <div class="msg-time">Just now</div>
           </div>
         </div>
-
-        <div class="chat-messages" id="chatMessages">
-          <!-- Welcome message (pre-loaded) -->
-          <div class="chat-message bot">
-            <div class="msg-avatar">D</div>
-            <div>
-              <div class="msg-bubble">Hi, I'm Mr. DIRI. Ask me about digital rights, privacy or online safety anywhere in the world. For local rules, tell me which country you mean. I can make mistakes, so check important advice and report errors.</div>
-              <div class="msg-time">Just now</div>
-            </div>
-          </div>
-        </div>
-
-        <form class="chat-window-input" autocomplete="off">
-          <input type="text" class="chat-input" maxlength="1000" placeholder="Ask Mr. DIRI a question..." aria-label="Chat input">
-          <button type="submit" class="btn btn-primary chat-send-btn">Send</button>
-        </form>
       </div>
 
-      <!-- WhatsApp CTA -->
-      <div style="margin-top: var(--space-6); padding: var(--space-6); background-color: rgba(17, 184, 184, 0.05); border: 1px solid var(--color-teal); border-radius: var(--radius-lg); text-align: center;">
-        <p style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-teal); margin-bottom: var(--space-2);">Also available on WhatsApp</p>
-        <p style="font-size: var(--font-size-sm); color: var(--color-dark-secondary); margin-bottom: var(--space-4);">Use Mr. DIRI here on the website or continue the conversation on WhatsApp.</p>
-        <a class="btn btn-secondary" href="https://wa.me/14155238886?text=join%20nothing-yesterday" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-      </div>
-
-      <!-- USSD CTA -->
-      <div style="margin-top: var(--space-4); padding: var(--space-6); background-color: rgba(11, 61, 145, 0.05); border: 1px solid var(--color-navy); border-radius: var(--radius-lg); text-align: center;">
-        <p style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-navy); margin-bottom: var(--space-2);">Also available on USSD</p>
-        <p style="font-size: var(--font-size-sm); color: var(--color-dark-secondary); margin-bottom: var(--space-4);">Dial *456# from your phone or try the USSD Simulator on the web.</p>
-        <a class="btn btn-primary" href="ussd.html">Try USSD Simulator</a>
-      </div>
-
+      <form class="chat-window-input" autocomplete="off">
+        <input type="text" class="chat-input" maxlength="1000" placeholder="Ask Mr. DIRI a question..." aria-label="Chat input">
+        <button type="submit" class="btn btn-primary chat-send-btn">Send</button>
+      </form>
     </div>
-  </section>
+
+    <p class="chat-note">Mr. DIRI can make mistakes. Verify important advice. &middot; <a href="ussd.html">Try the USSD simulator</a></p>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer" role="contentinfo" style="margin-top: var(--space-10);">
