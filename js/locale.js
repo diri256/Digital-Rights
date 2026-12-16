@@ -22,17 +22,20 @@
     'Watch video':['Laba vidiyo','Reeba vidiyo','Nen video'],
     'Language':['Olulimi','Orurimi','Leb']
   };
-  const bar = document.createElement('aside');
+  const bar = document.createElement('div');
+  bar.className = 'nav-tools';
   bar.translate = false;
-  bar.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:7px 10px;background:#07394b;color:white;font:600 14px system-ui;position:relative;z-index:2';
-  bar.innerHTML = '<a style="color:#86f6ce" href="compass.html">✦ DIRI Compass</a><select aria-label="Language" style="color:#102f42;background:white;border:0;border-radius:7px;font:inherit;padding:5px;width:auto"></select><a style="color:white;font-size:12px" href="languages.html" role="status"></a>';
-  const header = document.querySelector('header');
+  bar.innerHTML = '<a href="compass.html" aria-label="DIRI Compass"><span aria-hidden="true">✦ </span>DIRI Compass</a><select aria-label="Language"></select><span role="status"></span>';
+  const header = document.querySelector('.header-inner') || document.querySelector('body > header');
   if (header) {
-    header.after(bar);
-    if (getComputedStyle(header).position==='fixed') {
-      bar.style.top = 'var(--header-height,72px)';
-    }
-  } else document.body.prepend(bar);
+    const actions = header.querySelector('.header-actions');
+    header.insertBefore(bar,actions);
+    header.classList.add('with-nav-tools');
+  } else {
+    const breadcrumb = document.querySelector('.breadcrumb');
+    if (breadcrumb) breadcrumb.after(bar);
+    else document.body.prepend(bar);
+  }
   const select = bar.querySelector('select'), status = bar.lastElementChild;
   for (const [code,label] of Object.entries(languages)) select.add(new Option(label,code));
   select.onchange = () => {
