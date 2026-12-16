@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "diriuganda.online" }],
+      "destination": "https://www.getdiri.com/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.diriuganda.online" }],
+      "destination": "https://www.getdiri.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "diriuganda.online" }],
       "destination": "https://www.getdiri.com/:path*",
